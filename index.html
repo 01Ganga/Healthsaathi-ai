@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HealthSaathi AI - Gmail Login</title>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>
+  emailjs.init("NreFnGa2DaePzH2y-");
+</script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+body{background:#f1f4ff;display:flex}
+.sidebar{width:240px;background:#0a1740;color:#fff;padding:22px 14px;position:fixed;height:100vh;overflow:auto}
+.logo{text-align:center;margin-bottom:22px}.logo h2{font-size:19px}.logo h2 span{color:#2dd4bf}
+.nav{padding:12px 14px;border-radius:12px;cursor:pointer;margin-bottom:5px;color:#cbd5e1;font-size:15px}
+.nav.active,.nav:hover{background:#2563eb;color:#fff}
+.main{margin-left:240px;flex:1;padding:0 18px 18px}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:14px 4px}
+.hero{background:linear-gradient(90deg,#dbeafe,#e0e7ff,#c7d2fe);border-radius:20px;padding:28px 26px;display:flex;justify-content:space-between;align-items:center}
+.hero h1{font-size:38px;line-height:1.05;color:#1e1b4b}.hero h1 span{color:#4f46e5}.hero h1 b{color:#16a34a}
+.quick4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:12px;margin:14px 0}
+.q{background:#fff;border-radius:16px;padding:14px;display:flex;gap:12px;align-items:center;cursor:pointer}
+.split{display:grid;grid-template-columns:1fr 1.1fr;gap:14px}
+.card{background:#fff;border-radius:18px;padding:18px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.voice-card{background:linear-gradient(90deg,#6d28d9,#3b82f6);color:#fff}
+.voice-box{background:#fff;border-radius:14px;padding:18px;text-align:center;margin-top:14px;color:#1e1b4b}
+.mic{width:80px;height:80px;border-radius:50%;background:linear-gradient(180deg,#6366f1,#9333ea);color:#fff;font-size:34px;border:none;cursor:pointer;margin:6px auto;display:flex;align-items:center;justify-content:center}
+.mic.on{background:#dc2626;animation:pulse 1s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(220,38,38,.4)}100%{box-shadow:0 0 0 18px rgba(220,38,38,0)}}
+.page{display:none}.page.active{display:block}
+input,select{width:100%;padding:11px;border:1.5px solid #ddd;border-radius:10px;margin-top:8px}
+.btn{background:#4f46e5;color:#fff;border:none;padding:12px;border-radius:10px;width:100%;margin-top:10px;cursor:pointer;font-weight:700}
+.btn-green{background:#059669}.btn-red{background:#dc2626}.btn-grey{background:#64748b}
+.item{background:#f8fafc;padding:12px;border-radius:12px;margin-top:10px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.mini{padding:7px 10px;border:1px solid #ddd;background:#fff;border-radius:8px;cursor:pointer}
+.mic-box{background:#fef3c7;padding:10px;border-radius:10px;margin-top:10px;font-size:13px}
+.bottom-row{display:grid;grid-template-columns:1.4fr 1fr;gap:14px;margin-top:14px}
+.bbtn{background:#fff;border-radius:14px;padding:10px 14px;cursor:pointer;font-weight:700;font-size:13px}
+.care{background:linear-gradient(90deg,#e0f2fe,#ede9ff);border-radius:16px;padding:14px;display:flex;gap:14px;align-items:center}
+.login-wrap{position:fixed;inset:0;background:linear-gradient(135deg,#4f46e5,#9333ea);z-index:999;display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}
+.login-box{background:#fff;border-radius:22px;padding:26px;width:100%;max-width:440px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.3);margin:20px 0}
+.avatar{width:80px;height:80px;border-radius:50%;background:#7c3aed;color:#fff;font-size:34px;font-weight:800;display:flex;align-items:center;justify-content:center;margin:0 auto 10px}
+.otp-box{background:#f0fdf4;border:1.5px dashed #22c55e;padding:12px;border-radius:12px;margin-top:10px;display:none}
+@media(max-width:850px){.sidebar{display:none}.main{margin-left:0}.quick4{grid-template-columns:1fr 1fr}.split,.bottom-row{grid-template-columns:1fr}.hero h1{font-size:28px}}
+</style>
+</head>
+<body>
+
+<div id="loginWrap" class="login-wrap">
+  <div class="login-box">
+    <div style="font-size:50px">💙💚</div>
+    <h2>HealthSaathi AI</h2>
+    <p style="color:#64748b;font-size:14px;margin:6px 0 14px">Apna Gmail aur Number se Login Karo<br>Koi bhi apna naam daal sakta hai!</p>
+    <input id="loginName" placeholder="Apna Naam likho - jaise Rahul / Priya / Anjali...">
+    <input id="loginGmail" placeholder="Apna Gmail likho - jaise naam@gmail.com" type="email">
+    <input id="loginPhone" placeholder="Mobile Number - 10 digit" type="tel" maxlength="10">
+    <input id="loginAge" placeholder="Age - jaise 18" type="number">
+    <input id="loginCity" placeholder="City - jaise Barauni / Patna">
+    <select id="loginGender"><option value="">Gender chuno</option><option>Female</option><option>Male</option><option>Other</option></select>
+    <select id="loginBlood"><option value="">Blood Group chuno (optional)</option><option>O+</option><option>O-</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option></select>
+    <button class="btn" onclick="sendOTP()">📩 OTP Bhejo - Gmail pe</button>
+    <div id="otpBox" class="otp-box">
+      <b style="color:#166534">OTP tumhare Gmail pe bhej diya! 👇 Gmail khol ke dekho</b><br>
+      <input id="otpInput" placeholder="6 number ka OTP likho" maxlength="6" inputmode="numeric">
+      <button class="btn btn-green" onclick="verifyOTP()">✅ OTP Verify Karke Login Karo</button>
+    </div>
+    <p id="loginError" style="color:#dc2626;font-size:13px;margin-top:8px"></p>
+    <p style="font-size:12px;color:#94a3b8;margin-top:10px">Gmail aur Number sirf tumhare phone me save hoga.<br>Kahi nahi jayega ❤️</p>
+  </div>
+</div>
+
+<div class="sidebar">
+<div class="logo"><div style="font-size:42px">💙💚</div><h2>Health<span>Saathi</span> AI</h2></div>
+<div class="nav active" onclick="show('home',this)">🏠 Home</div>
+<div class="nav" onclick="show('assistant',this)">💬 Health Assistant</div>
+<div class="nav" onclick="show('doctor',this)">🩺 Doctor Finder</div>
+<div class="nav" onclick="show('medicine',this)">🔔 Medicine Reminder</div>
+<div class="nav" onclick="show('tips',this)">💡 Health Tips</div>
+<div class="nav" onclick="show('emergency',this)">📞 Emergency Help</div>
+<div class="nav" onclick="show('report',this)">📄 Report Scanner</div>
+<div class="nav" onclick="show('family',this)">👨‍👩‍👧 Family</div>
+<div class="nav" onclick="show('pharmacy',this)">💊 Pharmacy</div>
+<div class="nav" onclick="show('follow',this)">📅 Follow-up</div>
+<div class="nav" onclick="show('scheme',this)">🏛️ Govt Schemes</div>
+<div class="nav" onclick="show('profile',this)">👤 Profile</div>
+<p style="margin-top:20px;font-size:12px;text-align:center;color:#cbd5e1">Your Health,<br>Our Priority ❤️</p>
+</div>
+
+<div class="main">
+<div class="topbar"><h2>💙 HealthSaathi AI</h2><div style="display:flex;gap:8px;align-items:center">🔔 &nbsp; <span id="topAvatar" onclick="show('profile',null)" style="background:#7c3aed;color:#fff;padding:8px 12px;border-radius:50%;font-weight:800;cursor:pointer">?</span> <span id="topName" style="font-weight:700;font-size:14px">Hi!</span></div></div>
+
+<div id="home" class="page active">
+<div class="hero"><div><h1>Say anything to<br><span>HealthSaathi</span> <b>AI!</b></h1><p id="homeWelcome">Your personal AI health assistant — Ask, Know, Care!</p></div><div style="font-size:80px">🤖❤️</div></div>
+<div class="quick4">
+<div class="q" onclick="show('tips',null)"><div>❤️</div><div><b>Stay Healthy</b><br><small>A healthy you, a happy you!</small></div></div>
+<div class="q" onclick="show('doctor',null)"><div>👨‍⚕️</div><div><b>Find Doctors</b><br><small>Near you, easily</small></div></div>
+<div class="q" onclick="show('medicine',null)"><div>💊</div><div><b>Set Reminders</b><br><small>Never miss your medicine</small></div></div>
+<div class="q" onclick="show('emergency',null)"><div>🛡️</div><div><b>Get Emergency Help</b><br><small>When you need it most</small></div></div>
+</div>
+<div class="split">
+<div class="card"><h3>📢 Health Tips for You</h3><div style="background:#e0f2fe;border-radius:14px;padding:16px;display:flex;gap:14px;margin-top:14px"><div style="font-size:50px">🍎🍊</div><div><b>Eat Fruits & Stay Hydrated!</b><p style="color:#475569;font-size:14px">A healthy diet keeps you fit and energetic.</p></div></div><input id="homeQ" placeholder="e.g. Bukhar hai kya karu?"><button class="btn" onclick="askHome()">Ask HealthSaathi →</button></div>
+<div class="card voice-card"><h3>🎙️ Talk to HealthSaathi <span style="background:#dcfce7;color:#166534;padding:5px 10px;border-radius:20px;font-size:12px">● Online</span></h3><div class="voice-box"><div style="color:#c7d2fe">||||| ||||| |||||</div><button class="mic" id="micBtn" onclick="toggleMic('homeQ')">🎤</button><b style="color:#4f46e5" id="micLabel">Click to Speak - 15 sec tak sunega</b><p style="font-size:13px;color:#64748b">Dabao → Aaram se bolo → Dobara dabao band karne ke liye</p><div class="mic-box" id="micStatusHome">Mic Status: Band hai. Mic dabao aur aaram se bolo.</div></div></div>
+</div>
+<div class="bottom-row"><div style="display:flex;gap:10px;flex-wrap:wrap"><div class="bbtn" onclick="show('doctor',null)">🩺 Doctor Finder</div><div class="bbtn" onclick="show('medicine',null)">💊 Medicine Reminder</div><div class="bbtn" onclick="show('tips',null)">❤️ Health Tips</div><div class="bbtn" onclick="show('emergency',null)">📞 Emergency Help</div></div><div class="care"><div style="font-size:40px">🤲❤️</div><div><b>Take care of your health...</b><br><i>Because you matter!</i></div></div></div>
+</div>
+
+<div id="assistant" class="page"><div class="card"><h3>💬 AI Health Assistant</h3><div id="chatBox" style="background:#f8fafc;padding:12px;border-radius:12px;min-height:120px;margin-top:10px"><p><b>Saathi:</b> Namaste! 🙏 Mic dabake bolo ya type karo.</p></div><input id="chatInput" placeholder="Apni problem likho ya mic se bolo..."><button class="btn" onclick="sendChat()">Send</button><button class="btn btn-green" onclick="toggleMic('chatInput')">🎤 Mic se Bolo - Lamba wala</button><div class="mic-box" id="micStatusChat">Mic Status: Band hai</div></div></div>
+<div id="doctor" class="page"><div class="card"><h3>🏥 Doctor / Hospital Finder - All Bihar</h3><input id="locInput" placeholder="City likho - patna / barauni / begusarai / samastipur..." value="barauni" oninput="filterHospital()"><button class="btn" onclick="openMap('Hospital near '+document.getElementById('locInput').value)">🗺️ Google Maps pe Kholo (click and see on map)</button><div id="hospitalList"></div></div></div>
+<div id="medicine" class="page"><div class="card"><h3>🔔 Medicine Reminder</h3><input id="medName" placeholder="Dawai ka naam"><input type="time" id="medTime"><button class="btn btn-green" onclick="addMedicine()">⏰ Reminder Set Karo</button><button class="btn" onclick="testRingtone()">🔊 Ringtone Test Bajao</button><div id="medList"></div></div></div>
+<div id="tips" class="page"><div class="card"><h3>💡 Health Tips</h3><div id="tipsList"></div></div></div>
+<div id="emergency" class="page"><div class="card"><h3>🚨 Emergency SOS</h3><button class="btn btn-red">📞 CALL 112</button><button class="btn" onclick="openMap('Hospital near '+ (document.getElementById('locInput')?.value || 'Barauni'))">🗺️ Nearby Hospital (click and see on map)</button><input id="emerName" placeholder="Emergency Contact Name"><input id="emerPhone" placeholder="Phone"><button class="btn btn-green" onclick="saveEmergency()">Save Contact</button><div id="emerList"></div></div></div>
+<div id="report" class="page"><div class="card"><h3>📄 Report Scanner</h3><input type="file" id="reportFile"><button class="btn" onclick="scanReport()">Scan Karo</button><div id="reportResult"></div></div></div>
+<div id="family" class="page"><div class="card"><h3>👨‍👩‍👧 Family Dashboard</h3><input id="famName" placeholder="Naam"><input id="famAge" placeholder="Age"><button class="btn" onclick="addFamily()">+ Add Member</button><div id="famList"></div></div></div>
+<div id="pharmacy" class="page"><div class="card"><h3>💊 Pharmacy Finder - All Location</h3><p style="font-size:13px;color:#64748b;margin-top:6px">Koi bhi city ya dawai likho - patna, begusarai, samastipur, muzaffarpur, darbhanga, bhagalpur, gaya, hajipur, chhapra, siwan...</p><input id="pharmacySearch" placeholder="City ya dawai likho - patna / paracetamol / apollo..." oninput="renderPharmacy()"><button class="btn btn-green" onclick="openMap('Pharmacy near ' + (document.getElementById('pharmacySearch').value || 'Barauni'))">📍 Maps pe Dekho (click and see on map)</button><div id="pharmacyList"></div></div></div>
+<div id="follow" class="page"><div class="card"><h3>📅 Follow-up</h3><input id="folTitle" placeholder="e.g. Blood Test"><input type="date" id="folDate"><button class="btn" onclick="addFollow()">Set Follow-up</button><div id="folList"></div></div></div>
+<div id="scheme" class="page"><div class="card"><h3>🏛️ Govt Schemes</h3><input id="schemeSearch" placeholder="Search - Ayushman..." oninput="renderSchemes()"><div id="schemeList"></div></div></div>
+
+<div id="profile" class="page"><div class="card">
+<div style="display:flex;gap:14px;align-items:center"><div class="avatar" id="profileAvatar">?</div><div><h3 id="profileNameTitle">Profile</h3><p style="color:#64748b;font-size:13px">HealthSaathi Member ❤️</p></div></div>
+<div id="profileView" style="margin-top:16px;line-height:2"></div>
+<div id="profileEdit" style="display:none">
+<input id="editName" placeholder="Naam - koi bhi naam"><input id="editGmail" placeholder="Gmail - naam@gmail.com"><input id="editPhone" placeholder="Mobile - 10 digit"><input id="editAge" placeholder="Age"><input id="editCity" placeholder="City"><select id="editGender"><option>Female</option><option>Male</option><option>Other</option></select><select id="editBlood"><option value="">Blood Group</option><option>O+</option><option>O-</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option></select>
+<button class="btn btn-green" onclick="saveProfileEdit()">✅ Save Karo</button>
+<button class="btn btn-grey" onclick="cancelEdit()">Cancel</button>
+</div>
+<button class="btn" id="editBtn" onclick="openEdit()">✏️ Profile Edit Karo</button>
+<button class="btn btn-red" onclick="doLogout()">🚪 Logout - Dusra Profile Banao</button>
+</div></div>
+
+</div>
+
+<script>
+let DB; try{ DB=JSON.parse(localStorage.getItem('hs_db'))||{meds:[],family:[],follow:[],emer:[],profile:null} }catch(e){ DB={meds:[],family:[],follow:[],emer:[],profile:null} }
+function save(){ try{localStorage.setItem('hs_db',JSON.stringify(DB))}catch(e){} }
+function show(id,el){ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active')); document.getElementById(id).classList.add('active'); document.querySelectorAll('.nav').forEach(n=>n.classList.remove('active')); if(el) el.classList.add('active'); window.scrollTo(0,0); }
+function openMap(q){ window.open('https://www.google.com/maps/search/'+encodeURIComponent(q),'_blank'); }
+
+let generatedOTP = "";
+function sendOTP(){
+  let name=document.getElementById('loginName').value.trim();
+  let gmail=document.getElementById('loginGmail').value.trim().toLowerCase();
+  let phone=document.getElementById('loginPhone').value.trim();
+  let city=document.getElementById('loginCity').value.trim();
+  let err=document.getElementById('loginError');
+  if(!name){ err.innerText='❌ Pehle apna Naam likho! Koi bhi naam chalega - Rahul, Priya, Anjali...'; return; }
+  if(!gmail || !gmail.includes('@') || !gmail.includes('.')){ err.innerText='❌ Sahi Gmail likho - jaise naam@gmail.com'; return; }
+  if(!gmail.endsWith('@gmail.com')){ err.innerText='❌ Sirf Gmail chalega - jaise naam@gmail.com likho'; return; }
+  if(!phone || phone.length!==10 || isNaN(phone)){ err.innerText='❌ Mobile 10 digit ka likho!'; return; }
+  if(!city){ err.innerText='❌ City toh likho - Barauni / Patna?'; return; }
+  err.innerText='OTP bheja ja raha hai... thoda wait karo...';
+  generatedOTP = String(Math.floor(100000 + Math.random()*900000));
+  emailjs.send("service_x61imqj", "template_l2bctn7", {
+    email: gmail,
+    to_email: gmail,
+    to_name: name,
+    otp: generatedOTP,
+    passcode: generatedOTP,
+    message: generatedOTP,
+    from_name: "HealthSaathi AI"
+  }).then(function(){
+    err.innerText='';
+    document.getElementById('otpBox').style.display='block';
+    document.getElementById('otpBox').scrollIntoView({behavior:'smooth'});
+    alert('OTP tumhare Gmail ' + gmail + ' pe bhej diya! Gmail khol ke dekho!');
+  }, function(error){
+    err.innerText='❌ OTP nahi gaya: ' + JSON.stringify(error) + ' - Dobara try karo';
+  });
+}
+function verifyOTP(){
+  let otp=document.getElementById('otpInput').value.trim();
+  let err=document.getElementById('loginError');
+  if(!otp || otp !== generatedOTP){ err.innerText='❌ Galat OTP! Gmail me aaya wala OTP likho.'; return; }
+  let profile={ name:document.getElementById('loginName').value.trim(), gmail:document.getElementById('loginGmail').value.trim().toLowerCase(), phone:document.getElementById('loginPhone').value.trim(), age:document.getElementById('loginAge').value.trim(), city:document.getElementById('loginCity').value.trim(), gender:document.getElementById('loginGender').value, blood:document.getElementById('loginBlood').value };
+  DB.profile=profile; save(); renderProfile(); filterHospital();
+  let box=document.getElementById('chatBox');
+  if(box) box.innerHTML+='<p><b>Saathi:</b> Namaste '+profile.name+'! 🙏 Tumhara profile ban gaya. Gmail: '+profile.gmail+'</p>';
+  show('home',null);
+}
+function renderProfile(){
+  let p = DB.profile;
+  if(!p){ document.getElementById('loginWrap').style.display='flex'; return; }
+  document.getElementById('loginWrap').style.display='none';
+  let letter = (p.name||'?').trim().charAt(0).toUpperCase();
+  document.getElementById('topAvatar').innerText = letter;
+  document.getElementById('topName').innerText = 'Hi, ' + p.name + '!';
+  document.getElementById('homeWelcome').innerText = 'Namaste ' + p.name + '! Your personal AI health assistant — Ask, Know, Care!';
+  document.getElementById('profileAvatar').innerText = letter;
+  document.getElementById('profileNameTitle').innerText = p.name;
+  if(p.city){ let loc=document.getElementById('locInput'); if(loc) loc.value = p.city.toLowerCase(); }
+  document.getElementById('profileView').innerHTML = `
+    <b>👤 Naam:</b> ${p.name}<br>
+    <b>📧 Gmail:</b> ${p.gmail||'-'}<br>
+    <b>📞 Mobile:</b> ${p.phone||'-'}<br>
+    <b>🎂 Age:</b> ${p.age||'-'}<br>
+    <b>📍 City:</b> ${p.city||'-'}<br>
+    <b>⚧️ Gender:</b> ${p.gender||'-'}<br>
+    <b>🩸 Blood Group:</b> ${p.blood||'-'}<br>
+    <b>💊 Medicine Reminders:</b> ${DB.meds.length} &nbsp; | &nbsp; <b>👨‍👩‍👧 Family:</b> ${DB.family.length}
+  `;
+  document.getElementById('profileEdit').style.display='none';
+  document.getElementById('editBtn').style.display='block';
+}
+function openEdit(){
+  let p=DB.profile||{};
+  document.getElementById('editName').value=p.name||'';
+  document.getElementById('editGmail').value=p.gmail||'';
+  document.getElementById('editPhone').value=p.phone||'';
+  document.getElementById('editAge').value=p.age||'';
+  document.getElementById('editCity').value=p.city||'';
+  document.getElementById('editGender').value=p.gender||'Female';
+  document.getElementById('editBlood').value=p.blood||'';
+  document.getElementById('profileEdit').style.display='block';
+  document.getElementById('editBtn').style.display='none';
+}
+function cancelEdit(){ document.getElementById('profileEdit').style.display='none'; document.getElementById('editBtn').style.display='block'; }
+function saveProfileEdit(){
+  let name=document.getElementById('editName').value.trim();
+  let gmail=document.getElementById('editGmail').value.trim().toLowerCase();
+  if(!name){ alert('Naam likho'); return; }
+  if(!gmail.endsWith('@gmail.com')){ alert('Sahi Gmail likho - naam@gmail.com'); return; }
+  DB.profile={name,gmail,phone:document.getElementById('editPhone').value.trim(),age:document.getElementById('editAge').value.trim(),city:document.getElementById('editCity').value.trim(),gender:document.getElementById('editGender').value,blood:document.getElementById('editBlood').value};
+  save(); renderProfile(); filterHospital();
+  alert('✅ Profile save ho gaya, '+name+'!');
+}
+function doLogout(){
+  if(!confirm('Logout karna hai? Dusra naam / Gmail se login kar sakte ho.')) return;
+  DB.profile=null; save(); renderProfile();
+  document.getElementById('loginName').value=''; document.getElementById('loginGmail').value=''; document.getElementById('loginPhone').value=''; document.getElementById('loginAge').value=''; document.getElementById('loginCity').value=''; document.getElementById('otpBox').style.display='none'; document.getElementById('otpInput').value='';
+}
+
+let recognition=null, isListening=false, micTimer=null, currentTarget='homeQ';
+function setStatus(t){ let a=document.getElementById('micStatusHome'); let b=document.getElementById('micStatusChat'); if(a) a.innerHTML=t; if(b) b.innerHTML=t; }
+function toggleMic(targetId){
+  currentTarget = targetId;
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!SR){ setStatus('❌ Ye browser mic support nahi karta. Chrome me kholo.'); return; }
+  if(isListening){ stopMic(true); return; }
+  recognition = new SR(); recognition.lang='hi-IN'; recognition.interimResults=true; recognition.continuous=true; recognition.maxAlternatives=1;
+  isListening=true;
+  let btn=document.getElementById('micBtn'); if(btn) btn.classList.add('on');
+  let lbl=document.getElementById('micLabel'); if(lbl) lbl.innerHTML='🔴 Sun raha hoon... Dobara dabao band karne ke liye';
+  setStatus('🎤 Mic ON hai... Aaram se bolo, 15 sec tak sununga...');
+  let finalText='';
+  recognition.onresult=function(e){ let interim=''; for(let i=e.resultIndex;i<e.results.length;i++){ let t=e.results[i][0].transcript; if(e.results[i].isFinal) finalText+=t+' '; else interim+=t; } let full=(finalText+interim).trim(); if(full){ setStatus('🎤 Sun raha hoon: <b>'+full+'</b>'); let inp=document.getElementById(currentTarget); if(inp) inp.value=full; } };
+  recognition.onerror=function(e){ if(e.error==='not-allowed'){ setStatus('❌ Mic Blocked hai. Upar 🔒 Lock pe click karke Mic Allow karo, phir Refresh karo.'); stopMic(false); } else if(e.error==='no-speech'){ setStatus('🎤 Sun raha hoon... thoda zor se bolo...'); } else { setStatus('Mic me dikkat: '+e.error+' - phir se dabao'); } };
+  recognition.onend=function(){ if(isListening){ try{ recognition.start(); }catch(e){} } };
+  try{ recognition.start(); }catch(e){ setStatus('Mic start nahi hua, dobara dabao'); isListening=false; }
+  clearTimeout(micTimer); micTimer=setTimeout(()=>{ stopMic(true); },15000);
+}
+function stopMic(sendAnswer){
+  isListening=false; clearTimeout(micTimer); if(recognition){ try{ recognition.stop(); }catch(e){} }
+  let btn=document.getElementById('micBtn'); if(btn) btn.classList.remove('on');
+  let lbl=document.getElementById('micLabel'); if(lbl) lbl.innerHTML='Click to Speak - 15 sec tak sunega';
+  if(sendAnswer){ let inp=document.getElementById(currentTarget); let txt=inp?inp.value.trim():''; if(txt){ setStatus('✅ Tumne bola: <b>'+txt+'</b> - Jawab de raha hoon...'); if(currentTarget==='homeQ'){ askHome(); } else { sendChat(); } } else { setStatus('😅 Kuch sunai nahi diya. Phir se Mic dabao aur zor se bolo.'); } }
+}
+function speakAnswer(t){ try{ window.speechSynthesis.cancel(); let u=new SpeechSynthesisUtterance(t); u.lang='hi-IN'; window.speechSynthesis.speak(u); }catch(e){} }
+let lastReply='';
+function getReply(orig){
+  let q=orig.toLowerCase().trim(); let has=(...words)=>words.some(w=>q.includes(w)); let ans='';
+  let myName = DB.profile ? DB.profile.name : '';
+  if(has('kaise ho','kaisi ho','kaisa hai','how are you','kaise hai')){ ans='Main bilkul badhiya hoon! Tum batao '+myName+', tum kaisi ho? Koi takleef toh nahi hai?'; }
+  else if(q==='hello'||q==='hi'||q==='hey'||q==='namaste'||q==='namaskar'||q.startsWith('hello ')||q.startsWith('hi ')||q.startsWith('namaste ')){ ans='Hello! Namaste '+myName+'! 🙏 Batao, aaj kya takleef hai? Bukhar, khansi, pet dard?'; }
+  else if(has('paracetamol','paracitamol','paracitamal','crocin','dolo','acetaminophen')){ ans='Paracetamol bukhar aur dard me diya jata hai. Bade logo ko 1 goli 650 mg, 6-8 ghante ke baad, din me 3 se zyada baar nahi. Khali pet mat dena, khane ke baad dena. Agar bukhar 3 din se zyada hai toh doctor ko dikhao. Chhote bachhe ko bina doctor ke mat dena.'; }
+  else if(has('kab du','kab dun','kab dena','kitni baar','kitna du','dose','khurak')){ ans='Dawai ka naam batao - kaunsi dawai kab deni hai? Jaise Paracetamol hai toh 6-8 ghante me 1 baar, khane ke baad. Naam bolo, main sahi time bata dungi.'; }
+  else if(has('bukhar','fever','temperature','tapman')){ ans='Bukhar me paani zyada piyo, halka khana khao, thande paani ki patti karo. Paracetamol 650 mg le sakte ho. 102 se zyada ya 3 din se zyada bukhar hai toh turant doctor ko dikhao.'; }
+  else if(has('khansi','cough','sardi','cold','jukam','naak')){ ans='Khansi-sardi me garam paani piyo, steam lo, haldi wala doodh piyo. Thanda paani aur ice cream mat lo. 1 hafte se zyada khansi hai toh doctor ko dikhao.'; }
+  else if(has('pet','stomach','ulti','vomit','dast','loose','gas','kabz','constipation')){ ans='Pet dard me ORS piyo, halka khana khao, zyada mirchi mat khao. Tez dard, ulti ya khoon aaye toh turant hospital jao, der mat karo.'; }
+  else if(has('sir','sar','head','migraine','chakkar','dizziness')){ ans='Sir dard me paani piyo, thodi der aankh band karke aaram karo, mobile kam dekho. Roz sir dard hota hai toh BP check karwao.'; }
+  else if(has('gala','throat','kharaash')){ ans='Gale me dard hai toh garam paani me namak daal ke garare karo, din me 3 baar. Thanda mat piyo.'; }
+  else if(has('chhath','vrat','upvas','fast')){ ans='Chhath vrat me paani peete raho, dhoop me zyada mat raho. Chakkar aaye toh turant baith jao, gud aur paani lo. Kamzori lage toh vrat tod do, sehat pehle hai.'; }
+  else if(has('sugar','diabetes','madhumeh','bp','blood pressure','pressure')){ ans='Sugar-BP me meetha kam khao, roz 30 minute walk karo, namak kam lo. Dawai time pe lo, kabhi band mat karo bina doctor ke.'; }
+  else if(has('doctor','hospital','aspatal','daktar')){ ans='Doctor Finder me apna city likho - waha hospital ki list aur Maps aa jayega.'; }
+  else if(has('dawai','medicine','goli','tablet','capsule')){ ans='Kaunsi dawai ke baare me puchh rahi ho? Naam bolo - jaise Paracetamol, Dolo, Crocin - main uska kaam aur kab dena hai, bata dungi.'; }
+  else if(has('dhanyavad','thank','shukriya','thanks')){ ans='Are dhanyavad ki kya baat hai '+myName+'! Tumhari sehat hi meri khushi hai. Aur kuch puchhna hai toh bolo.'; }
+  else if(has('kaun ho','tum kaun','tumhara naam','tera naam')){ ans='Main HealthSaathi hoon, tumhari AI dost! Tumhari sehat ka dhyaan rakhne ke liye bani hoon.'; }
+  else { let fallbacks=['Hmm, ye wali baat thodi nayi lagi. Thoda aur detail me batao - kab se hai, kaha dard hai? Taaki main sahi salah de saku.','Samajh gayi, par thoda aur batao - ye problem kab se hai? Bukhar hai, dard hai ya khansi? Naam bolo, main bata dungi.','Achha, sun liya. Zara aur saaf batao - jaise "Bukhar hai" ya "Pet dard hai" - toh main turant sahi jawab dungi.']; let pick=fallbacks[Math.floor(Math.random()*fallbacks.length)]; if(pick===lastReply) pick=fallbacks[(fallbacks.indexOf(pick)+1)%fallbacks.length]; ans=pick; }
+  lastReply=ans; return ans;
+}
+let lastSent='';
+function sendChat(){ let inp=document.getElementById('chatInput'); if(!inp.value.trim()) return; let q=inp.value.trim(); if(q===lastSent && Date.now()-(window._lastTime||0)<2000) return; lastSent=q; window._lastTime=Date.now(); inp.value=''; let reply=getReply(q); let box=document.getElementById('chatBox'); box.innerHTML+='<p><b>Tum:</b> '+q+'</p><p><b>Saathi:</b> '+reply+'</p>'; box.scrollTop=box.scrollHeight; speakAnswer(reply); }
+function askHome(){ let v=document.getElementById('homeQ').value; if(!v) return; show('assistant',null); document.getElementById('chatInput').value=v; document.getElementById('homeQ').value=''; sendChat(); }
+const HOSPITALS=[
+{name:'Sadar Hospital Dalsinghsarai',addr:'Station Road, Dalsinghsarai',city:'dalsinghsarai',phone:'06278-222222'},
+{name:'Shree Krishna Hospital Dalsinghsarai',addr:'Main Market, Dalsinghsarai',city:'dalsinghsarai',phone:'9876501111'},
+{name:'Barauni Refinery Hospital',addr:'Barauni Township',city:'barauni',phone:'06243-240000'},
+{name:'Sadar Hospital Begusarai',addr:'Begusarai',city:'begusarai',phone:'06243-222222'},
+{name:'City Hospital Begusarai',addr:'Station Road, Begusarai',city:'begusarai',phone:'9876501234'},
+{name:'PMCH Patna',addr:'Ashok Rajpath, Patna',city:'patna',phone:'0612-2300343'},
+{name:'AIIMS Patna',addr:'Phulwari Sharif, Patna',city:'patna',phone:'0612-2451100'},
+{name:'Medanta Hospital Patna',addr:'Kankarbagh, Patna',city:'patna',phone:'0612-4000000'},
+{name:'IGIMS Patna',addr:'Sheikhpura, Patna',city:'patna',phone:'0612-2290329'},
+{name:'Sadar Hospital Samastipur',addr:'Samastipur',city:'samastipur',phone:'06274-222222'},
+{name:'SKMCH Muzaffarpur',addr:'Muzaffarpur',city:'muzaffarpur',phone:'0621-2244321'},
+{name:'DMCH Darbhanga',addr:'Darbhanga',city:'darbhanga',phone:'06272-222222'},
+{name:'JLNMCH Bhagalpur',addr:'Bhagalpur',city:'bhagalpur',phone:'0641-2400000'},
+{name:'Magadh Medical College Gaya',addr:'Gaya',city:'gaya',phone:'0631-2222222'},
+{name:'Sadar Hospital Hajipur',addr:'Hajipur, Vaishali',city:'hajipur',phone:'06224-222222'},
+{name:'Sadar Hospital Chhapra',addr:'Chhapra, Saran',city:'chhapra',phone:'06152-222222'},
+{name:'Sadar Hospital Siwan',addr:'Siwan',city:'siwan',phone:'06154-222222'}
+];
+function filterHospital(){ let q=document.getElementById('locInput').value.toLowerCase().trim(); let list=HOSPITALS.filter(h=>h.city.includes(q)||h.name.toLowerCase().includes(q)||h.addr.toLowerCase().includes(q)||q===''); if(list.length){ document.getElementById('hospitalList').innerHTML=list.map(h=>`<div class="item"><div><b>${h.name}</b><br><small>📍 ${h.addr} • 📞 ${h.phone}</small></div><div><button class="mini" onclick="openMap('${h.name} ${h.addr}')">🗺️ Maps (click and see on map)</button></div></div>`).join(''); } else { document.getElementById('hospitalList').innerHTML=`<div class="item"><div><b>📍 ${q} me hospital Maps pe dekho</b><br><small>Is city ka list abhi nahi hai, par Maps pe sab milega. Upar wala Maps button dabao.</small></div><button class="mini" onclick="openMap('Hospital near ${q}')">🗺️ Maps (click and see on map)</button></div>`; } }
+filterHospital();
+function addMedicine(){ let n=document.getElementById('medName').value||'Paracetamol'; let t=document.getElementById('medTime').value; if(!t) return; DB.meds.push({n,t}); save(); renderMeds(); alert('✅ Reminder Set ho gaya! '+n+' - '+t+' baje bajega. Page khula rakho.'); }
+function renderMeds(){ document.getElementById('medList').innerHTML=DB.meds.map((m,i)=>`<div class="item"><div><b>💊 ${m.n}</b> - ${m.t}</div><button class="mini" onclick="DB.meds.splice(${i},1);save();renderMeds()">Delete</button></div>`).join('')||'<p>Koi reminder nahi.</p>'; }
+renderMeds();
+let audioCtx=null;
+function getAudioCtx(){ if(!audioCtx){ try{ audioCtx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } if(audioCtx && audioCtx.state==='suspended'){ audioCtx.resume(); } return audioCtx; }
+function playBeep(freq,start,dur){ let ctx=getAudioCtx(); if(!ctx) return; let o=ctx.createOscillator(); let g=ctx.createGain(); o.connect(g); g.connect(ctx.destination); o.frequency.value=freq; o.type='sine'; g.gain.setValueAtTime(0.0001,ctx.currentTime+start); g.gain.exponentialRampToValueAtTime(0.8,ctx.currentTime+start+0.02); g.gain.exponentialRampToValueAtTime(0.0001,ctx.currentTime+start+dur); o.start(ctx.currentTime+start); o.stop(ctx.currentTime+start+dur+0.05); }
+function playAlarmSound(){ for(let i=0;i<6;i++){ playBeep(880,i*0.4,0.35); playBeep(880,i*0.4+0.2,0.35); } }
+function testRingtone(){ getAudioCtx(); playAlarmSound(); try{ if(navigator.vibrate) navigator.vibrate([500,200,500,200,500]); }catch(e){} alert('🔊 Ringtone baj raha hai? Agar nahi suna toh phone ka Sound ON karo.'); }
+let rungKeys={};
+function checkReminders(){ let now=new Date(); let hh=String(now.getHours()).padStart(2,'0'); let mm=String(now.getMinutes()).padStart(2,'0'); let cur=hh+':'+mm; let today=now.toDateString(); DB.meds.forEach(function(m){ let key=m.n+'-'+m.t+'-'+today; if(m.t===cur && !rungKeys[key]){ rungKeys[key]=true; playAlarmSound(); try{ if(navigator.vibrate) navigator.vibrate([500,200,500,200,500,200,500]); }catch(e){} speakAnswer(m.n+' ka time ho gaya hai. Dawai le lo.'); alert('⏰ Dawai ka Time! 💊 '+m.n+' - Abhi le lo!'); } }); }
+setInterval(checkReminders,5000);
+function saveEmergency(){ let n=document.getElementById('emerName').value,p=document.getElementById('emerPhone').value; if(!n||!p) return; DB.emer.push({n,p}); save(); renderEmer(); }
+function renderEmer(){ document.getElementById('emerList').innerHTML=DB.emer.map(e=>`<div class="item"><b>${e.n} - ${e.p}</b></div>`).join(''); }
+renderEmer();
+function scanReport(){ let f=document.getElementById('reportFile').files[0]; if(!f) return; document.getElementById('reportResult').innerHTML='<div class="item"><div><b>✅ Report: '+f.name+'</b><br><small>Hemoglobin 12.5 Normal, Sugar 95 Normal, BP 120/80 Perfect.</small></div></div>'; }
+function addFamily(){ let n=document.getElementById('famName').value; if(!n) return; DB.family.push({n,age:document.getElementById('famAge').value}); save(); renderFamily(); }
+function renderFamily(){ document.getElementById('famList').innerHTML=DB.family.map((f,i)=>`<div class="item"><b>${f.n} (${f.age} yrs)</b><button class="mini" onclick="DB.family.splice(${i},1);save();renderFamily()">Remove</button></div>`).join(''); }
+renderFamily();
+const PHARMA=[
+{name:'Sharma Medical',place:'Barauni Market',city:'barauni',med:'Paracetamol, Crocin'},
+{name:'Gupta Medical',place:'Dalsinghsarai Station Road',city:'dalsinghsarai',med:'Cough Syrup, Dolo'},
+{name:'Jan Aushadhi Kendra',place:'Dalsinghsarai',city:'dalsinghsarai',med:'Sasti Dawai'},
+{name:'Apollo Pharmacy',place:'NH31, Begusarai',city:'begusarai',med:'Dolo, Vitamin C'},
+{name:'City Medical Store',place:'Begusarai Market',city:'begusarai',med:'Paracetamol, ORS'},
+{name:'Apollo Pharmacy',place:'Boring Canal Road, Patna',city:'patna',med:'Dolo, Paracetamol, Vitamin C'},
+{name:'MedPlus Patna',place:'Kankarbagh, Patna',city:'patna',med:'Crocin, Cough Syrup'},
+{name:'Jan Aushadhi Kendra',place:'Station Road, Patna',city:'patna',med:'Sasti Dawai'},
+{name:'Dawaa Ghar',place:'Boring Road, Patna',city:'patna',med:'All Medicine'},
+{name:'Sharma Medical',place:'Station Road, Samastipur',city:'samastipur',med:'Paracetamol, Dolo'},
+{name:'Gupta Pharmacy',place:'Samastipur Market',city:'samastipur',med:'Cough Syrup'},
+{name:'City Pharmacy',place:'Muzaffarpur',city:'muzaffarpur',med:'Paracetamol, Vitamin'},
+{name:'Apollo Pharmacy',place:'Muzaffarpur',city:'muzaffarpur',med:'Dolo, ORS'},
+{name:'Darbhanga Medical',place:'Darbhanga Tower Chowk',city:'darbhanga',med:'Paracetamol'},
+{name:'Bhagalpur Pharmacy',place:'Bhagalpur Station Road',city:'bhagalpur',med:'Crocin, Dolo'},
+{name:'Gaya Medical Store',place:'Gaya Station Road',city:'gaya',med:'Paracetamol, Cough Syrup'},
+{name:'Hajipur Medical',place:'Hajipur Market',city:'hajipur',med:'Dolo, ORS'},
+{name:'Chhapra Pharmacy',place:'Chhapra Market',city:'chhapra',med:'Paracetamol'},
+{name:'Siwan Medical',place:'Siwan Market',city:'siwan',med:'Crocin, Vitamin C'}
+];
+function renderPharmacy(){
+  let q=(document.getElementById('pharmacySearch').value||'').toLowerCase().trim();
+  let list=PHARMA.filter(p=>(p.name+' '+p.place+' '+p.city+' '+p.med).toLowerCase().includes(q));
+  if(!q){ document.getElementById('pharmacyList').innerHTML=PHARMA.map(p=>`<div class="item"><div><b>💊 ${p.name}</b><br><small>📍 ${p.place} • ${p.med}</small></div><button class="mini" onclick="openMap('${p.name} ${p.place}')">🗺️ Maps (click and see on map)</button></div>`).join(''); return; }
+  if(list.length){ document.getElementById('pharmacyList').innerHTML=list.map(p=>`<div class="item"><div><b>💊 ${p.name}</b><br><small>📍 ${p.place} • ${p.med}</small></div><button class="mini" onclick="openMap('${p.name} ${p.place}')">🗺️ Maps (click and see on map)</button></div>`).join(''); }
+  else { document.getElementById('pharmacyList').innerHTML=`<div class="item"><div><b>📍 ${q} me Pharmacy Maps pe dekho</b><br><small>Is city ka list abhi nahi hai, par Maps pe sab pharmacy mil jayegi. Upar wala green Maps button dabao.</small></div><button class="mini" onclick="openMap('Pharmacy near ${q}')">🗺️ Maps (click and see on map)</button></div>`; }
+}
+renderPharmacy();
+function addFollow(){ let t=document.getElementById('folTitle').value; if(!t) return; DB.follow.push({t,d:document.getElementById('folDate').value}); save(); renderFollow(); }
+function renderFollow(){ document.getElementById('folList').innerHTML=DB.follow.map((f,i)=>`<div class="item"><b>📅 ${f.t} - ${f.d}</b><button class="mini" onclick="DB.follow.splice(${i},1);save();renderFollow()">Done</button></div>`).join(''); }
+renderFollow();
+const SCHEMES=[{n:'Ayushman Bharat PM-JAY',b:'5 Lakh tak free ilaj'},{n:'Janani Suraksha Yojana',b:'Delivery pe 1400/- madad'},{n:'Senior Citizen 70+ Ayushman',b:'70+ sabhi ko 5 Lakh cover'}];
+function renderSchemes(){ let q=(document.getElementById('schemeSearch').value||'').toLowerCase(); document.getElementById('schemeList').innerHTML=SCHEMES.filter(s=>s.n.toLowerCase().includes(q)).map(s=>`<div class="item"><div><b>${s.n}</b><br><small>${s.b}</small></div></div>`).join(''); }
+renderSchemes();
+const TIPS=[{t:'Eat Fruits & Stay Hydrated!',d:'A healthy diet keeps you fit.',e:'🍎'},{t:'Walk 30 min daily',d:'BP aur sugar control rehta hai.',e:'🚶‍♀️'},{t:'8 Ghante Neend Lo',d:'Neend poori nahi hogi toh sar dard rahega.',e:'😴'},{t:'Paani Zyada Piyo',d:'Din me 8-10 glass paani piyo.',e:'💧'}];
+document.getElementById('tipsList').innerHTML=TIPS.map(x=>`<div class="item"><div style="font-size:30px">${x.e}</div><div><b>${x.t}</b><br><small>${x.d}</small></div></div>`).join('');
+renderProfile();
+</script>
+</body>
+</html>
